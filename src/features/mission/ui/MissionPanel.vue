@@ -16,7 +16,7 @@ defineProps<{ objective: Objective }>();
         <Check v-if="objective.securedAt !== null" :size="17" /><Cpu v-else :size="17" />取得档案核心
       </li>
       <li :class="{ complete: objective.phase === 'escaped', current: objective.phase === 'extract' }">
-        <Check v-if="objective.phase === 'escaped'" :size="17" /><Flag v-else :size="17" />抵达撤离点
+        <Check v-if="objective.phase === 'escaped'" :size="17" /><Flag v-else :size="17" />两握位与核心整体进入撤离区
       </li>
     </ol>
   </section>

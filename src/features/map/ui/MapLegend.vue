@@ -5,9 +5,11 @@ import { terrainRules } from "../model/terrain";
 
 <template>
   <ul class="map-legend" aria-label="地图图例">
-    <li><i class="legend-token player-token" />玩家</li>
+    <li><i class="legend-token player-token" />玩家/A端</li>
+    <li><i class="legend-token partner-token" />伙伴/B端</li>
     <li><i class="legend-token guard-token" />守卫</li>
     <li><i class="legend-token sight-token" />视野</li>
+    <li><i class="legend-token extraction-token" />撤离区</li>
     <li><i class="legend-token metal" />{{ terrainRules.metal.label }}</li>
     <li><i class="legend-token mat" />{{ terrainRules.mat.label }}</li>
     <li><Cpu />档案核心</li>

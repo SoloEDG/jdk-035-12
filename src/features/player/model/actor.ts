@@ -5,6 +5,8 @@ import { stances } from "./stances";
 
 export interface Actor {
   readonly cell: Cell;
+  /** Continuous grip position while carrying at a 45-degree pose. */
+  readonly point?: { x: number; y: number };
   readonly facing: Direction;
   readonly stance: Stance;
 }
@@ -20,7 +22,10 @@ export function createActor(start: Cell): Actor {
 }
 
 export function resolveCommand(level: Level, actor: Actor, command: Command, occupied: readonly Cell[]): Movement | null {
-  if (command.type === "wait") return { actor, crossed: [], footsteps: [] };
+  if (command.type === "wait" || command.type === "follow" || command.type === "partner-follow") {
+    return { actor, crossed: [], footsteps: [] };
+  }
+  if (command.type === "turn") return null;
   const stance = stances[actor.stance];
   const crossed: Cell[] = [];
   const footsteps: Footstep[] = [];

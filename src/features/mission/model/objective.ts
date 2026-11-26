@@ -17,5 +17,5 @@ export function markObjective(level: Level, current: Objective, trace: readonly 
 }
 
 export const phaseLabels: Record<MissionPhase, string> = {
-  retrieve: "目标待取得", extract: "前往撤离点", escaped: "撤离成功", caught: "行动中止"
+  retrieve: "目标待取得", extract: "搬运核心至撤离区", escaped: "撤离成功", caught: "行动中止"
 };

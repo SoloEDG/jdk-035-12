@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, shallowRef } from "vue";
 import { Aperture, RotateCcw } from "lucide-vue-next";
 import { archive, MapLegend, SceneMap } from "@/features/map";
 import { keyboardIntent, PlayerControls } from "@/features/player";
+import { CarryControls } from "@/features/carry";
 import { PatrolPanel } from "@/features/patrol";
 import { AlertPanel, visibleCells } from "@/features/alert";
 import { EventLog, MissionPanel, phaseLabels } from "@/features/mission";
@@ -23,6 +24,12 @@ function send(command: Command) {
 function setStance(stance: Stance) {
   if (finished.value) return;
   session.value = { ...session.value, actor: { ...session.value.actor, stance } };
+}
+
+function executeSuggestion() {
+  const suggestion = session.value.carry.suggestion;
+  if (!suggestion || finished.value) return;
+  send({ type: "turn", pivot: suggestion.pivot, direction: suggestion.direction, increments: 1 });
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -52,8 +59,13 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
     <div class="workspace-columns">
       <section class="board" aria-label="行动区">
         <SceneMap :level="archive" :player="session.actor" :guards="mapGuards" :visibility="visibility"
-          :secured="session.objective.securedAt !== null" />
+          :secured="session.objective.securedAt !== null" :carry="session.carry" />
         <MapLegend />
+        <CarryControls :partner-order="session.carry.partnerOrder" :finished="finished"
+          :blocked-end="session.carry.plan?.blocked?.end ?? session.carry.translation?.hit?.end ?? null"
+          :notice="session.carry.notice" :suggestion="session.carry.suggestion"
+          @follow="send({ type: 'follow' })" @turn="send({ type: 'turn', ...$event })"
+          @execute-suggestion="executeSuggestion" />
         <PlayerControls :actor="session.actor" :finished="finished" @command="send" @stance="setStance" />
         <p v-if="finished" class="outcome" :class="session.objective.phase" role="status">{{ phaseLabels[session.objective.phase] }}</p>
       </section>

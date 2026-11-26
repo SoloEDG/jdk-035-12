@@ -9,6 +9,9 @@ const commands: Record<string, Command> = {
   s: { type: "move", direction: "south" },
   arrowleft: { type: "move", direction: "west" },
   a: { type: "move", direction: "west" },
+  f: { type: "follow" },
+  q: { type: "turn", pivot: "a", direction: -1, increments: 2 },
+  e: { type: "turn", pivot: "a", direction: 1, increments: 2 },
   " ": { type: "wait" },
   ".": { type: "wait" }
 };
@@ -20,5 +23,9 @@ export function keyboardIntent(event: KeyboardEvent) {
   if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]")) return null;
   if (event.key === " " && event.target instanceof HTMLElement && event.target.closest("button")) return null;
   const key = event.key.toLowerCase();
-  return { command: commands[key], stance: modes[key] };
+  let command = commands[key];
+  if ((key === "q" || key === "e") && event.shiftKey) {
+    command = { type: "turn", pivot: "b", direction: key === "q" ? -1 : 1, increments: 2 };
+  }
+  return { command, stance: modes[key] };
 }

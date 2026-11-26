@@ -9,6 +9,13 @@ export interface GuardRoute {
   readonly points: readonly Cell[];
 }
 
+export interface ExtractionZone {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface Level {
   readonly name: string;
   readonly columns: number;
@@ -17,11 +24,17 @@ export interface Level {
   readonly start: Cell;
   readonly objective: Cell;
   readonly exit: Cell;
+  readonly extractionZone?: ExtractionZone;
   readonly routes: readonly GuardRoute[];
 }
 
 export type Stance = "crouch" | "walk" | "dash";
-export type Command = { type: "move"; direction: Direction } | { type: "wait" };
+export type Command =
+  | { type: "move"; direction: Direction }
+  | { type: "wait" }
+  | { type: "follow" }
+  | { type: "partner-follow" }
+  | { type: "turn"; pivot: "a" | "b" | "player" | "partner"; direction: -1 | 1 | "left" | "right"; increments?: 1 | 2 };
 export type GuardMode = "patrol" | "investigate" | "search" | "return";
 
 export interface Clue {
